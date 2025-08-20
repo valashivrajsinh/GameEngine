@@ -1,0 +1,3 @@
+g++ -c main.cpp Game.cpp Entity.cpp EntityManager.cpp -I/home/shivrajsinh-vala/Documents/GAME/other/SFML-3.0.0/SFML/include
+g++ main.o Game.o Entity.o EntityManager.o -o game-app -L/home/shivrajsinh-vala/Documents/GAME/other/SFML-3.0.0/SFML/lib -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+export LD_LIBRARY_PATH=/home/shivrajsinh-vala/Documents/GAME/other/SFML-3.0.0/SFML/lib && ./game-app

@@ -1,0 +1,40 @@
+# Compiled Object files
+*.o
+*.obj
+
+# Executables
+*.exe
+*.out
+*.app
+game-app
+sfml-app
+sfml2-app
+test
+
+# IDE/Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large binary files (SFML libraries)
+other/SFML-3.0.0/SFML/lib/
+other/SFML-3.0.0/SFML/share/
+
+# Media files that might be large
+*.mp3
+*.wav
+*.ogg
+*.jpeg
+*.jpg
+*.png
+*.bmp

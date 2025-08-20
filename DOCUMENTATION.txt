@@ -1,0 +1,253 @@
+=====================================================================================
+header files:-
+============================================================================
+
+Vec2
+Entity
+Components
+EntityManager
+Game
+
+=========================================================================
+cpp files:-
+===================================================================
+
+Vec2
+Entity
+EntityManager
+Game
+
+===========================================================================
+classes:-
+===========================================================================
+
+Vec2
+CTransform
+CShape
+CCollision
+CScore
+CLifespan
+CInput
+Entity
+EntityManager
+Game
+
+=============================================================================
+structure:-
+=================================================================================
+
+PlayerConfig (int SR, CR, FR, FB, OR, OG, OB, OT, V; float S;)
+SR = SHAPE RADIUS
+CR = COLLSION RADIUS
+FR = FILL COLOR RED
+FG = FILL COLOR GREEN
+FB = FILL COLOR BLUE
+OR = OUTLINE COLOR RED
+OG = OUTLINE COLOR GREEN
+OB = OUTLINE COLOR BLUE
+OT = OUTLINE THICKNESS
+V  = SHAPE VERTICES
+
+EnemyConfig (SR, CR, OR, OG, OB, OT, VMIN, VMAX, L, SI; float SMIN)
+SR = SHAPE RADIUS
+CR = COLLSION RADIUS
+OR = OUTLINE COLOR RED
+OG = OUTLINE COLOR GREEN
+OB = OUTLINE COLOR BLUE
+OT = OUTLINE THICKNESS
+VMIN = VERTICES MINIMUM
+VMAX = VERTICES MAXIMUM
+L = SMALL LIFESPAN
+SI = SPAWN INTERVAL
+
+
+BulletConfig (int SR, CR, FR, FG, FB, OR, OG, OB, OT, V, L; float SMIN)
+SR = SHAPE RADIUS
+CR = COLLSION RADIUS
+FR = FILL COLOR RED
+FG = FILL COLOR GREEN
+FB = FILL COLOR BLUE
+OR = OUTLINE COLOR RED
+OG = OUTLINE COLOR GREEN
+OB = OUTLINE COLOR BLUE
+OT = OUTLINE THICKNESS
+V  = SHAPE VERTICES
+L = LIFESPAN
+
+======================================================================================================
+Constructors:-
+=======================================================================================================
+
+Vec2()
+Vec2( float x ,float y)
+Vec2( Vector2i& vector)
+
+
+
+CTransform( const Vec2& position ,const Vec2& velocity ,float angle)
+CShape(float radius, int points, const Color& fill,const Color& outline,float thickness) 
+CCollision(float radius)
+CScore(int score);
+CLifespan(int total or remaining)
+CInput() {}
+
+Entity(const size_t (this means unsigned integer)  id , const string & tag)
+
+EntityManager();
+
+================================================================================================================================
+Class amd their variables :-
+=========================================================================================================================================
+
+Vec2:=
+float x
+float y
+
+
+CTransform:=
+Vec2 pos
+Vec2 velocity
+float angle
+
+
+CShape:=
+CircleShape circle
+
+
+CCollision:=
+float radius
+
+
+CScore:=
+int score
+
+
+CLifespan:=
+int remaining
+int total
+
+
+CInput:=
+bool up
+bool left
+bool right
+bool down
+bool shoot
+
+
+Entity:=
+bool                        m_active
+size_t                      m_id
+string                      m_tag
+shared_ptr<CTransform>      cTransform
+shared_ptr<CShape>          cShape
+shared_ptr<CCollision>      cCollision
+shared_ptr<CInput>          cInput
+shared_ptr<CScore>          cScore
+shared_ptr<CLifespan>       cLifespan
+
+
+
+
+EntityManager:=
+
+vector<shared_ptr<Entity>> EntityVec
+map<string, EntityVec>  EntityMap
+
+EntityVec   m_entities
+EntityVec   m_entitiesToAdd
+EntityMap   m_entityMap
+size_t      m_totalEntities
+
+
+
+
+
+Game:=
+RenderWindow    m_window
+EntityManager   m_entities
+Font            m_font
+Text            m_text
+PlayerConfig    m_playerConfig
+EnemyConfig     m_enemyConfig
+BulletConfig    m_bulleConfig
+int             m_score
+int             m_currentFrame
+int             m_lastEnemySpawnTime
+bool            m_paused
+bool            m_running
+
+
+
+shared_ptr<Entity> m_player
+
+
+
+============================================================================================================================
+Functions/overloads with their classes:-
+================================================================================================================================
+
+Vec2 
+{
+    
+    bool operator == (const Vec2& rhs) const
+    bool operator != (const Vec2& rhs) const
+
+    Vec2 operator + (const Vec2& rhs) const
+    Vec2 operator - (const Vec2& rhs) const
+    Vec2 operator / (const Vec2& rhs) const
+    Vec2 operator * (const Vec2& rhs) const
+
+    void operator += (const Vec2 & rhs)
+    void operator -= (const Vec2 & rhs)
+    void operator *= (const Vec2 & rhs)
+    void operator /= (const Vec2 & rhs)
+
+    float dist(const Vec2& rhs) const
+    float length() const
+
+    friend ostream& operator << (ostream& os, const Vec2& vec)
+
+}
+
+
+Entity
+{
+    bool isAlive() const
+    const string & tag() const
+    const size_t id() const
+    void destroy();
+}
+
+
+EntityManager
+{
+    void removeDeadEntities(EntityVec& vec)
+    void update()
+    shared_ptr<Entity> addEntity (const string & tag)
+    const EntityVec& getEntities()
+    const EntityVec& getEntities(const string& tag)
+}
+
+Game
+{
+
+    void init(const string & config)
+    void setPaused(bool paused)
+
+
+    void sMovement()
+    void sUserInput()
+    void sLifeSpan()
+    void sRender()
+    void sEnemySpawner()
+    void sCollision()
+
+
+    void spawnPlayer()
+    void spawnEnemy()
+    void spawnSmallEnemies(shared_ptr<Entity> entity)
+    void spawnBullet(shared_ptr<Entity> entity,const Vec2& mouseposition)
+    void spwanSpecialWeapon(shared_ptr<Entity> entity)
+
+}
